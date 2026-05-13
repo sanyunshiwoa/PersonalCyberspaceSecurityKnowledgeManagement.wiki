@@ -16,9 +16,9 @@ HyperLogLog是Redis中用于基数统计的一种数据结构，为了节省内�
 
 # 搭建靶场
 在虚拟机部署Redis 8.0.2，本文章重点讨论漏洞知识，故不展示部署流程。  
-![alt](url)
 
 # 漏洞复现
+## POC
 POC来源：https://www.exploit-db.com/exploits/52477  
 本次漏洞通过python脚本复现，部分代码如下：  
 ```python
@@ -98,6 +98,9 @@ if __name__ == "__main__":
 ```
 
 备注：如果Redis开启了认证，上面的脚本会执行失败，需要将REDIS_PASSWORD = 'your_password'添加到r = redis.Redis(...)的连接参数中。  
+## 截图
+![CVE-2025-32023-01](https://cdn.jsdelivr.net/gh/sanyunshiwoa/PersonalCyberspaceSecurityKnowledgeManagement/images/CVE-2025-32023-01.png)
+![CVE-2025-32023-02](https://cdn.jsdelivr.net/gh/sanyunshiwoa/PersonalCyberspaceSecurityKnowledgeManagement/images/CVE-2025-32023-02.png)
 
 小弟技能不足，本次仅能复现Redis服务崩溃场景，请各位大佬见谅，不过生产环境中即使仅触发崩溃也会造成拒绝服务攻击。  
 
