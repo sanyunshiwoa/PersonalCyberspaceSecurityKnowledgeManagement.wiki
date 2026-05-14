@@ -1,5 +1,6 @@
+> POC 仅用于学习研究，请勿用于非法用途！！！
 # 漏洞简介
-## 基本信息
+#### 基本信息
 |项目	|内容	|
 |-----------|-----------|
 |漏洞编号	|CVE-2025-9074	|
@@ -8,13 +9,13 @@
 |CVSS3.1评分	|9.3（严重/Critical）	|
 |影响范围	|Windows、macOS平台的DockerDesktop	|
 |漏洞类型	|容器逃逸/未授权访问/SSRF	|
-## 漏洞概述
+#### 漏洞概述
 CVE-2025-9074是DockerDesktop中存在的一个高危容器逃逸漏洞，攻击者利用该漏洞，可以在无需任何认证的情况下，创建并启动具有主机文件系统挂载权限的特权容器，最终实现对宿主机的完全控制。  
 
-## 受影响版本
+#### 受影响版本
 受影响版本：DockerDesktop V4.44.3之前的所有版本  
 
-## 不同平台影响差异
+#### 不同平台影响差异
 |平台	|影响程度	|说明	|
 |-----------|-----------|-----------|	
 |Windows	|🔴严重	|可完全控制宿主机，以管理员权限挂载整个文件系统，可覆盖系统DLL提权	|
@@ -27,15 +28,15 @@ DockerDesktop为了在宿主机和容器之间提供网络通信，在内部创�
 由于网络配置的疏忽，宿主机局域网内其它设备或者宿主机运行的其它容器都可能在无任何身份验证的情况下访问该API接口，当攻击者利用该API接口创建并启动具有主机文件系统挂载权限的特权容器后，即可通过特权容器来控制宿主机。  
 
 # 靶场搭建
-## 下载安装DockerDesktop V4.44.3程序
-官方下载链接（Win64）：https://desktop.docker.com/win/main/amd64/202017/Docker%20Desktop%20Installer.exe?utm_source=docker&utm_medium=webreferral&utm_campaign=docs-driven-download-windows
-## 暴露DockerEngineAPI接口
-开启2375端口截图
+#### 安装DockerDesktop程序
+DockerDesktop V4.44.3程序官方下载链接（Win64）：https://desktop.docker.com/win/main/amd64/202017/Docker%20Desktop%20Installer.exe?utm_source=docker&utm_medium=webreferral&utm_campaign=docs-driven-download-windows
+#### 暴露DockerEngineAPI接口
+![alt](url)
 
 # 漏洞复现
-## 环境
+#### 环境
 Python3
-## POC
+#### POC
 ```python
 import requests
 import json
@@ -163,14 +164,14 @@ if __name__ == '__main__':
     check_and_exploit_docker_api(target_host)
 ```
 
-## 复现过程截图
-### 成功创建特权容器
-
-### 进入特权容器执行命令
-
+#### 复现过程截图
+成功创建特权容器
+![alt](url)
+进入特权容器执行命令
+![alt](url)
 # 漏洞加固方式
-## 官方推荐
+#### 官方推荐
 升级DockerDesktop至安全版本  
 升级目标：DockerDesktop>V4.44.3  
-## 临时方案
+#### 临时方案
 禁用“Expose daemon on tcp://localhost:2375 without TLS”
