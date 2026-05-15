@@ -68,7 +68,7 @@ pj_strcat(&username, &ice->rx_ufrag);
 #### 环境要求
 |组件	|要求|
 | ---------- | --------------------- |
-|操作系统	|Ubuntu 22.04 / Kali Linux|
+|操作系统	|Kali Linux|
 |PJSIP版本	|2.16（从源码编译）|
 |依赖库	|libssl-dev, libasound2-dev, libpulse-dev|
 |网络	|开放UDP 5060端口|
@@ -90,8 +90,9 @@ make
 # 编译PJSUA测试程序
 cd pjsip-apps/src/pjsua
 make
-启动漏洞靶标
-bash
+```
+#### 启动漏洞靶标
+```bash
 # 启动pjsua，关键参数：
 # --use-ice : 启用ICE（必须，否则漏洞不触发）
 # --local-port : SIP信令端口
@@ -126,7 +127,7 @@ import random
 import argparse
 import time
 
-DEFAULT_TARGET_IP = "192.168.101.102"
+DEFAULT_TARGET_IP = "127.0.0.1"
 DEFAULT_TARGET_PORT = 5060
 
 # 520字节的超长用户名，保证触发栈溢出
